@@ -134,8 +134,8 @@ h2, h3 {
 
 @st.cache_resource
 def load_artifacts():
-    model = load_model("Retail_sales.keras")
-    preprocessor = joblib.load("Retail_sales_preprocessor")
+    model = load_model("Retail_sales_model.keras")
+    preprocessor = joblib.load("Retail_sales_model_preprocessor")
     return model, preprocessor
 
 
@@ -192,7 +192,7 @@ day_mapping = {
 
 st.markdown("""
 <div class="header-box">
-    <h1>🛍️ Retail Store Daily Sales Prediction</h1>
+    <h1>Retail Store Daily Sales Prediction</h1>
     <p>
         Artificial Neural Network based sales forecasting
         for smarter retail planning and decision-making.
@@ -205,7 +205,7 @@ st.markdown("""
 # INPUT SECTION
 # --------------------------------------------------
 
-st.subheader("🏬 Enter Store Details")
+st.subheader(" Enter Store Details")
 
 st.write(
     "Provide the store information, customer details, "
@@ -224,7 +224,7 @@ with st.form("sales_form"):
 
     with col1:
 
-        st.markdown("#### 📍 Store & Customer Information")
+        st.markdown("####  Store & Customer Information")
 
         store_type_label = st.selectbox(
             "Store Type",
@@ -277,7 +277,7 @@ with st.form("sales_form"):
 
     with col2:
 
-        st.markdown("#### 🎯 Promotions & Holidays")
+        st.markdown("####  Promotions & Holidays")
 
         promo_status = st.selectbox(
             "Is a Promotion Active?",
@@ -324,7 +324,7 @@ with st.form("sales_form"):
     # PREDICTION DATE
     # --------------------------------------------------
 
-    st.markdown("#### 📅 Prediction Date")
+    st.markdown("####  Prediction Date")
 
     prediction_date = st.date_input(
         "Select the Date",
