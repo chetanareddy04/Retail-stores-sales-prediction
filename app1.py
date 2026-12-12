@@ -1,9 +1,9 @@
 
-from tensorflow.keras.models import load_model
 import streamlit as st
 import pandas as pd
 import joblib
 from datetime import date
+from tensorflow.keras.models import load_model
 
 # --------------------------------------------------
 # PAGE CONFIGURATION
@@ -23,8 +23,6 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Main application background */
-
 .stApp {
     background: #F3F6F7;
 }
@@ -35,16 +33,13 @@ st.markdown("""
     padding-bottom: 2rem;
 }
 
-/* Remove unnecessary top space */
-
 header[data-testid="stHeader"] {
     background: transparent;
 }
 
-/* Hero section with retail background */
+/* HERO SECTION */
 
 .hero-section {
-    position: relative;
     background-image:
         linear-gradient(
             90deg,
@@ -71,30 +66,25 @@ header[data-testid="stHeader"] {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
-    text-transform: uppercase;
     margin-bottom: 14px;
 }
 
+.hero-title {
+    color: #FFFFFF;
+    font-size: 43px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
 
-st.markdown("""
-<div class="hero-label">
-    RETAIL ANALYTICS AND FORECASTING
-</div>
+.hero-description {
+    color: #E1ECEF;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 650px;
+}
 
-<div class="hero-title">
-    Retail Store Daily<br>
-    Sales Prediction
-</div>
-
-<div class="hero-description">
-    An Artificial Neural Network based forecasting
-    application designed to estimate daily retail sales
-    and support smarter business planning and
-    operational decision-making.
-</div>
-""", unsafe_allow_html=True)
-
-/* Section headings */
+/* SECTION HEADINGS */
 
 .section-heading {
     color: #163A45;
@@ -109,7 +99,7 @@ st.markdown("""
     margin-bottom: 20px;
 }
 
-/* Form styling */
+/* FORM */
 
 [data-testid="stForm"] {
     background: #FFFFFF;
@@ -151,7 +141,6 @@ st.markdown("""
     font-size: 16px;
     font-weight: 700;
     width: 100%;
-    transition: 0.2s ease;
 }
 
 .stFormSubmitButton button:hover {
@@ -160,20 +149,14 @@ st.markdown("""
     border: none;
 }
 
-/* Input captions */
-
 [data-testid="stCaptionContainer"] {
     color: #71838A;
 }
 
-/* Prediction result */
+/* PREDICTION RESULT */
 
 .result-container {
-    background: linear-gradient(
-        120deg,
-        #102A43,
-        #176B68
-    );
+    background: linear-gradient(120deg, #102A43, #176B68);
     padding: 32px;
     border-radius: 16px;
     margin-top: 28px;
@@ -186,7 +169,6 @@ st.markdown("""
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
-    text-transform: uppercase;
 }
 
 .result-heading {
@@ -208,7 +190,7 @@ st.markdown("""
     font-size: 13px;
 }
 
-/* Prediction details */
+/* FORECAST DETAILS */
 
 .detail-card {
     background: #FFFFFF;
@@ -232,7 +214,7 @@ st.markdown("""
     font-weight: 750;
 }
 
-/* Information panel */
+/* INFORMATION PANEL */
 
 .info-panel {
     background: #E8F2F0;
@@ -255,7 +237,7 @@ st.markdown("""
     line-height: 1.6;
 }
 
-/* Footer */
+/* FOOTER */
 
 .footer {
     border-top: 1px solid #DCE5E7;
@@ -266,7 +248,7 @@ st.markdown("""
     margin-top: 40px;
 }
 
-/* Responsive adjustments */
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
     .hero-section {
@@ -275,7 +257,7 @@ st.markdown("""
     }
 
     .hero-title {
-        font-size: 27px;
+        font-size: 29px;
     }
 
     .hero-description {
@@ -390,9 +372,7 @@ with st.form("sales_form"):
 
     col1, col2 = st.columns(2, gap="large")
 
-    # --------------------------------------------------
     # STORE AND CUSTOMER INFORMATION
-    # --------------------------------------------------
 
     with col1:
 
@@ -447,9 +427,7 @@ with st.form("sales_form"):
             step=1
         )
 
-    # --------------------------------------------------
     # PROMOTIONS AND HOLIDAYS
-    # --------------------------------------------------
 
     with col2:
 
@@ -500,9 +478,7 @@ with st.form("sales_form"):
             "if the store is not participating."
         )
 
-    # --------------------------------------------------
-    # PREDICTION DATE
-    # --------------------------------------------------
+    # FORECAST DATE
 
     st.markdown("""
     <div class="form-heading">
@@ -536,9 +512,6 @@ with st.form("sales_form"):
 
 if submitted:
 
-    # Convert user-friendly selections
-    # into original model input values
-
     store_type = store_type_mapping[store_type_label]
 
     assortment = assortment_mapping[assortment_label]
@@ -555,15 +528,11 @@ if submitted:
 
     promo2 = 1 if promo2_status == "Yes" else 0
 
-    # Set continuing promotion details to zero
-    # when the store is not participating
-
     if promo2 == 0:
-
         promo2_week = 0
         promo2_year = 0
 
-    # Extract date information
+    # DATE FEATURES
 
     year = prediction_date.year
     month = prediction_date.month
@@ -573,9 +542,7 @@ if submitted:
 
     day_of_week = prediction_date.weekday() + 1
 
-    # --------------------------------------------------
     # CREATE MODEL INPUT
-    # --------------------------------------------------
 
     input_data = pd.DataFrame([{
 
@@ -601,20 +568,18 @@ if submitted:
 
     try:
 
-        # Preprocess using the existing fitted preprocessor
+        # PREPROCESS INPUT
 
         processed_data = preprocessor.transform(input_data)
 
-        # Predict using the existing ANN
+        # ANN PREDICTION
 
         prediction = model.predict(
             processed_data,
             verbose=0
         )[0][0]
 
-        # --------------------------------------------------
-        # DISPLAY PREDICTION RESULT
-        # --------------------------------------------------
+        # DISPLAY RESULT
 
         st.markdown(f"""
         <div class="result-container">
@@ -639,9 +604,7 @@ if submitted:
         </div>
         """, unsafe_allow_html=True)
 
-        # --------------------------------------------------
-        # PREDICTION DETAILS
-        # --------------------------------------------------
+        # FORECAST DETAILS
 
         st.markdown("")
 
@@ -701,9 +664,7 @@ if submitted:
             </div>
             """, unsafe_allow_html=True)
 
-        # --------------------------------------------------
         # MODEL INFORMATION
-        # --------------------------------------------------
 
         st.markdown("""
         <div class="info-panel">
@@ -726,4 +687,6 @@ if submitted:
     except Exception as e:
 
         st.error(f"Prediction failed: {e}")
+
+
 
