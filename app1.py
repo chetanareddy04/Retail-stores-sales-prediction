@@ -75,21 +75,24 @@ header[data-testid="stHeader"] {
     margin-bottom: 14px;
 }
 
-.hero-title {
-    color: #FFFFFF;
-    font-size: 37px;
-    font-weight: 750;
-    line-height: 1.25;
-    margin: 0 0 13px 0;
-}
 
-.hero-description {
-    color: #E0EBF0;
-    font-size: 16px;
-    line-height: 1.7;
-    max-width: 720px;
-    margin: 0;
-}
+st.markdown("""
+<div class="hero-label">
+    RETAIL ANALYTICS AND FORECASTING
+</div>
+
+<div class="hero-title">
+    Retail Store Daily<br>
+    Sales Prediction
+</div>
+
+<div class="hero-description">
+    An Artificial Neural Network based forecasting
+    application designed to estimate daily retail sales
+    and support smarter business planning and
+    operational decision-making.
+</div>
+""", unsafe_allow_html=True)
 
 /* Section headings */
 
