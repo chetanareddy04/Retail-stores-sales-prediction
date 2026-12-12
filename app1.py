@@ -73,7 +73,7 @@ header[data-testid="stHeader"] {
     color: #FFFFFF;
     font-size: 43px;
     font-weight: 800;
-    line-height: 1.15;
+    line-height: 1.2;
     margin-bottom: 16px;
 }
 
@@ -99,7 +99,7 @@ header[data-testid="stHeader"] {
     margin-bottom: 20px;
 }
 
-/* FORM */
+/* FORM STYLING */
 
 [data-testid="stForm"] {
     background: #FFFFFF;
@@ -149,6 +149,8 @@ header[data-testid="stHeader"] {
     border: none;
 }
 
+/* INPUT CAPTIONS */
+
 [data-testid="stCaptionContainer"] {
     color: #71838A;
 }
@@ -169,6 +171,7 @@ header[data-testid="stHeader"] {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .result-heading {
@@ -190,7 +193,7 @@ header[data-testid="stHeader"] {
     font-size: 13px;
 }
 
-/* FORECAST DETAILS */
+/* PREDICTION DETAILS */
 
 .detail-card {
     background: #FFFFFF;
@@ -353,10 +356,6 @@ st.markdown("""
 # --------------------------------------------------
 
 st.markdown("""
-<div class="section-heading">
-    Sales Forecasting Dashboard
-</div>
-
 <div class="section-description">
     Enter the store details and business conditions
     to generate an estimated daily sales prediction.
@@ -532,7 +531,7 @@ if submitted:
         promo2_week = 0
         promo2_year = 0
 
-    # DATE FEATURES
+    # EXTRACT DATE INFORMATION
 
     year = prediction_date.year
     month = prediction_date.month
@@ -568,18 +567,14 @@ if submitted:
 
     try:
 
-        # PREPROCESS INPUT
-
         processed_data = preprocessor.transform(input_data)
-
-        # ANN PREDICTION
 
         prediction = model.predict(
             processed_data,
             verbose=0
         )[0][0]
 
-        # DISPLAY RESULT
+        # DISPLAY PREDICTION RESULT
 
         st.markdown(f"""
         <div class="result-container">
@@ -604,7 +599,7 @@ if submitted:
         </div>
         """, unsafe_allow_html=True)
 
-        # FORECAST DETAILS
+        # PREDICTION DETAILS
 
         st.markdown("")
 
