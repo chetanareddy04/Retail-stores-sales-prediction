@@ -214,7 +214,6 @@ day_mapping = {
 
 st.markdown("""
 <div class="header-box">
-
     <div class="hero-label">
         RETAIL ANALYTICS AND FORECASTING
     </div>
@@ -230,10 +229,8 @@ st.markdown("""
         and support smarter business planning and
         operational decision-making.
     </div>
-
 </div>
 """, unsafe_allow_html=True)
-
 
 # --------------------------------------------------
 # STORE DETAILS
