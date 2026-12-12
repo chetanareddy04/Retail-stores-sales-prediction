@@ -73,9 +73,9 @@ st.markdown("""
     background-color: #F4F7F6;
 }
 
-/* Main content */
+/* Main content area */
 .block-container {
-    padding-top: 1.5rem;
+    padding-top: 2.5rem !important;
     padding-bottom: 2rem;
     max-width: 1250px;
 }
@@ -85,48 +85,64 @@ st.markdown("""
 -------------------------------------------------- */
 
 .header-box {
-    
-  background-image:
-      linear-gradient(
-        90deg,
-        rgba(5, 20, 25, 0.58) 0%,
-        rgba(5, 20, 25, 0.32) 55%,
-        rgba(5, 20, 25, 0.12) 100%
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(5, 20, 25, 0.58) 0%,
+            rgba(5, 20, 25, 0.32) 55%,
+            rgba(5, 20, 25, 0.12) 100%
         ),
-       url("https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=1800&q=85");
-
+        url("https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=1800&q=85");
 
     background-size: cover;
     background-position: center 48%;
     background-repeat: no-repeat;
 
-    min-height: 210px;
-    padding: 35px 38px;
+    min-height: 230px;
+    height: auto;
+
+    padding: 45px 38px 38px 38px;
     box-sizing: border-box;
+    overflow: visible;
+
     border-radius: 16px;
     text-align: left;
+
+    margin-top: 12px;
     margin-bottom: 28px;
+
     box-shadow: 0 8px 25px rgba(0,0,0,0.15);
 }
 
+/* Main title */
 .header-box h1 {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
+
     font-size: 36px !important;
     font-weight: 800 !important;
-    line-height: 1.3 !important;
-    margin: 0 0 12px 0;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+    line-height: 1.4 !important;
+
+    margin: 0 0 14px 0 !important;
+    padding: 0 !important;
+
+    text-shadow: 0 3px 12px rgba(0,0,0,0.95);
 }
 
+/* Subtitle */
 .header-box p {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
+
     font-size: 16px !important;
     font-weight: 600 !important;
     line-height: 1.7 !important;
+
     max-width: 700px;
-    margin: 0;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
     text-shadow: 0 2px 7px rgba(0,0,0,0.9);
 }
 
@@ -218,7 +234,10 @@ h2, h3, h4 {
     font-weight: 800;
 }
 
-/* Footer styling */
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+
 .footer {
     text-align: center;
     color: #6B8580;
