@@ -40,17 +40,22 @@ st.markdown("""
     background:
         linear-gradient(
             90deg,
-            rgba(10, 31, 48, 0.92),
-            rgba(16, 75, 75, 0.76)
+            rgba(8, 25, 40, 0.88),
+            rgba(8, 35, 42, 0.55)
         ),
         url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=85");
 
     background-size: cover;
-    background-position: center;
-    padding: 25px 35px;
-    border-radius: 18px;
+    background-position: center 48%;
+    background-repeat: no-repeat;
+
+    min-height: 190px;
+    padding: 32px 38px;
+    box-sizing: border-box;
+
+    border-radius: 16px;
     text-align: left;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.12);
 }
 
@@ -61,8 +66,8 @@ st.markdown("""
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 2px;
-    margin-bottom: 10px;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    margin-bottom: 12px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
 }
 
 /* Main title */
@@ -71,9 +76,9 @@ st.markdown("""
     -webkit-text-fill-color: #FFFFFF !important;
     font-size: 38px;
     font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 10px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+    line-height: 1.3;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 7px rgba(0,0,0,0.85);
 }
 
 /* Hero description */
@@ -82,9 +87,9 @@ st.markdown("""
     -webkit-text-fill-color: #FFFFFF !important;
     font-size: 16px;
     font-weight: 600;
-    line-height: 1.6;
+    line-height: 1.7;
     max-width: 700px;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.85);
 }
 
 /* Headings */
@@ -168,7 +173,6 @@ h2, h3, h4 {
 
 </style>
 """, unsafe_allow_html=True)
-
 
 # --------------------------------------------------
 # LOAD MODEL AND PREPROCESSOR
