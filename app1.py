@@ -650,4 +650,6 @@ if submitted:
             </div>
             """, unsafe_allow_html=True)
 
-       
+    except Exception as e:
+
+        st.error(f"Prediction failed: {e}")
