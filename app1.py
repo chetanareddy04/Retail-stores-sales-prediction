@@ -50,8 +50,10 @@ st.markdown("""
     background-repeat: no-repeat;
 
     min-height: 190px;
+    height: auto;
     padding: 32px 38px;
     box-sizing: border-box;
+    overflow: visible;
 
     border-radius: 16px;
     text-align: left;
@@ -59,36 +61,26 @@ st.markdown("""
     box-shadow: 0 8px 25px rgba(0,0,0,0.12);
 }
 
-/* Hero label */
-.header-box .hero-label {
+/* Main title - WHITE */
+.header-box h1 {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
-}
-
-/* Main title */
-.header-box .hero-title {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
-    font-size: 38px;
-    font-weight: 800;
-    line-height: 1.3;
+    font-size: 38px !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
     margin-bottom: 12px;
     text-shadow: 0 2px 7px rgba(0,0,0,0.85);
 }
 
-/* Hero description */
-.header-box .hero-description {
+/* Subtitle - WHITE */
+.header-box p {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.7;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.7 !important;
     max-width: 700px;
+    margin-bottom: 0;
     text-shadow: 0 2px 6px rgba(0,0,0,0.85);
 }
 
@@ -174,6 +166,7 @@ h2, h3, h4 {
 </style>
 """, unsafe_allow_html=True)
 
+
 # --------------------------------------------------
 # LOAD MODEL AND PREPROCESSOR
 # --------------------------------------------------
@@ -226,6 +219,7 @@ day_mapping = {
 # --------------------------------------------------
 # HEADER
 # --------------------------------------------------
+
 st.markdown("""
 <div class="header-box">
     <h1>Retail Store Daily Sales Prediction</h1>
@@ -237,6 +231,8 @@ st.markdown("""
     </p>
 </div>
 """, unsafe_allow_html=True)
+
+
 # --------------------------------------------------
 # STORE DETAILS
 # --------------------------------------------------
@@ -456,4 +452,5 @@ if submit:
     except Exception as e:
 
         st.error(f"Prediction failed: {e}")
+
 
