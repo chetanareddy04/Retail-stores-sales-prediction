@@ -211,27 +211,17 @@ day_mapping = {
 # --------------------------------------------------
 # HEADER
 # --------------------------------------------------
-
 st.markdown("""
 <div class="header-box">
-    <div class="hero-label">
-        RETAIL ANALYTICS AND FORECASTING
-    </div>
-
-    <div class="hero-title">
-        Retail Store Daily<br>
-        Sales Prediction
-    </div>
-
-    <div class="hero-description">
+    <h1>Retail Store Daily Sales Prediction</h1>
+    <p>
         An Artificial Neural Network based forecasting
         application designed to estimate daily retail sales
         and support smarter business planning and
         operational decision-making.
-    </div>
+    </p>
 </div>
 """, unsafe_allow_html=True)
-
 # --------------------------------------------------
 # STORE DETAILS
 # --------------------------------------------------
