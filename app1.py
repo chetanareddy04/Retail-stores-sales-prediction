@@ -15,6 +15,7 @@ st.set_page_config(
     layout="wide"
 )
 
+
 # --------------------------------------------------
 # CUSTOM CSS
 # --------------------------------------------------
@@ -29,7 +30,7 @@ st.markdown("""
 
 /* Page spacing */
 .block-container {
-    padding-top: 2rem;
+    padding-top: 1.5rem;
     padding-bottom: 2rem;
     max-width: 1250px;
 }
@@ -46,41 +47,44 @@ st.markdown("""
 
     background-size: cover;
     background-position: center;
-    padding: 55px 40px;
+    padding: 25px 35px;
     border-radius: 18px;
     text-align: left;
-    margin-bottom: 35px;
+    margin-bottom: 25px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.12);
 }
 
 /* Hero label */
-.hero-label {
+.header-box .hero-label {
     color: #FFFFFF !important;
-    font-size: 14px;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: 2px;
-    margin-bottom: 15px;
-    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    margin-bottom: 10px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
 }
 
 /* Main title */
-.hero-title {
+.header-box .hero-title {
     color: #FFFFFF !important;
-    font-size: 44px;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 38px;
     font-weight: 800;
     line-height: 1.2;
-    margin-bottom: 15px;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    margin-bottom: 10px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
 }
 
 /* Hero description */
-.hero-description {
+.header-box .hero-description {
     color: #FFFFFF !important;
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1.8;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.6;
     max-width: 700px;
-    text-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
 }
 
 /* Headings */
