@@ -85,30 +85,27 @@ st.markdown("""
 -------------------------------------------------- */
 
 .header-box {
-    background:
+    background-image:
         linear-gradient(
             90deg,
-            rgba(10, 38, 43, 0.62),
-            rgba(10, 38, 43, 0.12)
+            rgba(12, 28, 35, 0.45),
+            rgba(12, 28, 35, 0.12)
         ),
-        url("https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1800&q=85");
+        url("https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=1800&q=85");
 
     background-size: cover;
-    background-position: center;
+    background-position: center 48%;
     background-repeat: no-repeat;
 
-    min-height: 200px;
-    padding: 32px 38px;
+    min-height: 210px;
+    padding: 35px 38px;
     box-sizing: border-box;
-    overflow: visible;
-
     border-radius: 16px;
     text-align: left;
     margin-bottom: 28px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
 }
 
-/* Main title */
 .header-box h1 {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
@@ -119,7 +116,6 @@ st.markdown("""
     text-shadow: 0 2px 8px rgba(0,0,0,0.9);
 }
 
-/* Subtitle */
 .header-box p {
     color: #FFFFFF !important;
     -webkit-text-fill-color: #FFFFFF !important;
