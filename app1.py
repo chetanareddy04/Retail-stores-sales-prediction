@@ -23,6 +23,8 @@ st.set_page_config(
 st.markdown("""
 <style>
 
+/* Main application background */
+
 .stApp {
     background: #F3F6F7;
 }
@@ -37,9 +39,10 @@ header[data-testid="stHeader"] {
     background: transparent;
 }
 
-/* HERO SECTION */
+/* Hero section */
 
 .hero-section {
+    position: relative;
     background-image:
         linear-gradient(
             90deg,
@@ -66,6 +69,7 @@ header[data-testid="stHeader"] {
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
+    text-transform: uppercase;
     margin-bottom: 14px;
 }
 
@@ -84,7 +88,7 @@ header[data-testid="stHeader"] {
     max-width: 650px;
 }
 
-/* SECTION HEADINGS */
+/* Section headings */
 
 .section-heading {
     color: #163A45;
@@ -99,7 +103,7 @@ header[data-testid="stHeader"] {
     margin-bottom: 20px;
 }
 
-/* FORM STYLING */
+/* Form styling */
 
 [data-testid="stForm"] {
     background: #FFFFFF;
@@ -149,13 +153,13 @@ header[data-testid="stHeader"] {
     border: none;
 }
 
-/* INPUT CAPTIONS */
+/* Input captions */
 
 [data-testid="stCaptionContainer"] {
     color: #71838A;
 }
 
-/* PREDICTION RESULT */
+/* Prediction result */
 
 .result-container {
     background: linear-gradient(120deg, #102A43, #176B68);
@@ -193,7 +197,7 @@ header[data-testid="stHeader"] {
     font-size: 13px;
 }
 
-/* PREDICTION DETAILS */
+/* Prediction details */
 
 .detail-card {
     background: #FFFFFF;
@@ -217,7 +221,7 @@ header[data-testid="stHeader"] {
     font-weight: 750;
 }
 
-/* INFORMATION PANEL */
+/* Information panel */
 
 .info-panel {
     background: #E8F2F0;
@@ -240,7 +244,7 @@ header[data-testid="stHeader"] {
     line-height: 1.6;
 }
 
-/* FOOTER */
+/* Footer */
 
 .footer {
     border-top: 1px solid #DCE5E7;
@@ -251,9 +255,10 @@ header[data-testid="stHeader"] {
     margin-top: 40px;
 }
 
-/* RESPONSIVE DESIGN */
+/* Responsive adjustments */
 
 @media (max-width: 768px) {
+
     .hero-section {
         padding: 28px 22px;
         min-height: 230px;
@@ -274,6 +279,7 @@ header[data-testid="stHeader"] {
     .result-value {
         font-size: 34px;
     }
+
 }
 
 </style>
@@ -352,7 +358,7 @@ st.markdown("""
 
 
 # --------------------------------------------------
-# APPLICATION INTRODUCTION
+# INPUT FORM INTRODUCTION
 # --------------------------------------------------
 
 st.markdown("""
@@ -371,7 +377,9 @@ with st.form("sales_form"):
 
     col1, col2 = st.columns(2, gap="large")
 
+    # --------------------------------------------------
     # STORE AND CUSTOMER INFORMATION
+    # --------------------------------------------------
 
     with col1:
 
@@ -426,7 +434,9 @@ with st.form("sales_form"):
             step=1
         )
 
+    # --------------------------------------------------
     # PROMOTIONS AND HOLIDAYS
+    # --------------------------------------------------
 
     with col2:
 
@@ -477,7 +487,9 @@ with st.form("sales_form"):
             "if the store is not participating."
         )
 
+    # --------------------------------------------------
     # FORECAST DATE
+    # --------------------------------------------------
 
     st.markdown("""
     <div class="form-heading">
@@ -527,7 +539,11 @@ if submitted:
 
     promo2 = 1 if promo2_status == "Yes" else 0
 
+    # Set continuing promotion details to zero
+    # when the store is not participating
+
     if promo2 == 0:
+
         promo2_week = 0
         promo2_year = 0
 
@@ -567,7 +583,11 @@ if submitted:
 
     try:
 
+        # PREPROCESS INPUT
+
         processed_data = preprocessor.transform(input_data)
+
+        # ANN PREDICTION
 
         prediction = model.predict(
             processed_data,
@@ -682,6 +702,5 @@ if submitted:
     except Exception as e:
 
         st.error(f"Prediction failed: {e}")
-
 
 
