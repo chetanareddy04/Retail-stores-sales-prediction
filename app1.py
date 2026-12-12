@@ -91,7 +91,7 @@ st.markdown("""
             rgba(10, 38, 43, 0.62),
             rgba(10, 38, 43, 0.12)
         ),
-        url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=85");
+        url("https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1800&q=85");
 
     background-size: cover;
     background-position: center;
