@@ -1,3 +1,4 @@
+
 from tensorflow.keras.models import load_model
 import streamlit as st
 import pandas as pd
@@ -9,9 +10,10 @@ from datetime import date
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="Retail Store Sales Prediction",
-    page_icon="🛍️",
-    layout="wide"
+    page_title="Retail Store Daily Sales Prediction",
+    page_icon=None,
+    layout="wide",
+    initial_sidebar_state="collapsed"
 )
 
 # --------------------------------------------------
@@ -21,55 +23,114 @@ st.set_page_config(
 st.markdown("""
 <style>
 
+/* Main application background */
+
 .stApp {
-    background-color: #F4F7F6;
+    background: #F3F6F7;
 }
 
 .block-container {
-    padding-top: 2rem;
+    max-width: 1250px;
+    padding-top: 1.5rem;
     padding-bottom: 2rem;
 }
 
-.header-box {
-    background: linear-gradient(120deg, #102A43, #176B68);
-    padding: 30px;
-    border-radius: 16px;
-    margin-bottom: 25px;
-    text-align: center;
-    box-shadow: 0 5px 15px rgba(16,42,67,0.12);
+/* Remove unnecessary top space */
+
+header[data-testid="stHeader"] {
+    background: transparent;
 }
 
-.header-box h1 {
-    color: white;
-    font-size: 32px;
+/* Hero section with retail background */
+
+.hero-section {
+    position: relative;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(10, 29, 48, 0.94) 0%,
+            rgba(16, 42, 67, 0.83) 55%,
+            rgba(16, 42, 67, 0.48) 100%
+        ),
+        url("https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
+    min-height: 270px;
+    border-radius: 18px;
+    padding: 42px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 24px rgba(16, 42, 67, 0.13);
+}
+
+.hero-label {
+    color: #A7DCCF;
+    font-size: 12px;
     font-weight: 700;
-    margin-bottom: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
 }
 
-.header-box p {
-    color: #D5EAE7;
+.hero-title {
+    color: #FFFFFF;
+    font-size: 37px;
+    font-weight: 750;
+    line-height: 1.25;
+    margin: 0 0 13px 0;
+}
+
+.hero-description {
+    color: #E0EBF0;
     font-size: 16px;
-    margin-bottom: 0;
+    line-height: 1.7;
+    max-width: 720px;
+    margin: 0;
 }
 
-h2, h3 {
-    color: #163A45 !important;
-    font-weight: 650 !important;
+/* Section headings */
+
+.section-heading {
+    color: #163A45;
+    font-size: 23px;
+    font-weight: 750;
+    margin-bottom: 5px;
 }
+
+.section-description {
+    color: #6B7C85;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Form styling */
 
 [data-testid="stForm"] {
-    background-color: white;
-    padding: 25px;
-    border-radius: 14px;
-    border: 1px solid #DCE8E5;
-    box-shadow: 0 3px 12px rgba(16,42,67,0.05);
+    background: #FFFFFF;
+    padding: 28px;
+    border-radius: 15px;
+    border: 1px solid #E0E8EA;
+    box-shadow: 0 4px 16px rgba(16, 42, 67, 0.045);
+}
+
+.form-heading {
+    color: #176B68;
+    font-size: 17px;
+    font-weight: 750;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #E7F1EF;
 }
 
 .stSelectbox label,
 .stNumberInput label,
 .stDateInput label {
-    color: #254B52 !important;
-    font-weight: 600 !important;
+    color: #294653 !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
 }
 
 .stSelectbox div[data-baseweb="select"],
@@ -78,50 +139,153 @@ h2, h3 {
 }
 
 .stFormSubmitButton button {
-    background: linear-gradient(90deg, #167D78, #229C85);
+    background: linear-gradient(100deg, #176B68, #229C85);
     color: white;
     border: none;
     border-radius: 9px;
-    padding: 12px 25px;
+    padding: 13px 25px;
+    min-height: 48px;
     font-size: 16px;
-    font-weight: 650;
+    font-weight: 700;
     width: 100%;
+    transition: 0.2s ease;
 }
 
 .stFormSubmitButton button:hover {
-    background: linear-gradient(90deg, #105F5B, #167D78);
+    background: linear-gradient(100deg, #105552, #167D78);
     color: white;
     border: none;
 }
 
-.result-box {
-    background: linear-gradient(120deg, #E3F4EE, #D8EFEB);
-    border: 1px solid #A8D9CA;
-    border-left: 6px solid #16856F;
-    padding: 25px;
-    border-radius: 12px;
-    margin-top: 20px;
-    text-align: center;
+/* Input captions */
+
+[data-testid="stCaptionContainer"] {
+    color: #71838A;
 }
 
-.result-label {
-    color: #315D56;
-    font-size: 17px;
+/* Prediction result */
+
+.result-container {
+    background: linear-gradient(
+        120deg,
+        #102A43,
+        #176B68
+    );
+    padding: 32px;
+    border-radius: 16px;
+    margin-top: 28px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(16, 42, 67, 0.13);
+}
+
+.result-eyebrow {
+    color: #B4E4D8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.result-heading {
+    color: #FFFFFF;
+    font-size: 19px;
     font-weight: 600;
+    margin-top: 12px;
 }
 
 .result-value {
-    color: #126B56;
-    font-size: 34px;
-    font-weight: 750;
-    margin-top: 8px;
+    color: #FFFFFF;
+    font-size: 43px;
+    font-weight: 800;
+    margin: 10px 0;
 }
 
-.footer {
-    text-align: center;
-    color: #71858A;
+.result-description {
+    color: #D6E9E5;
     font-size: 13px;
-    padding: 25px 0 5px 0;
+}
+
+/* Prediction details */
+
+.detail-card {
+    background: #FFFFFF;
+    border: 1px solid #DFE9E8;
+    border-radius: 11px;
+    padding: 17px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.detail-label {
+    color: #73858A;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.detail-value {
+    color: #163A45;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+/* Information panel */
+
+.info-panel {
+    background: #E8F2F0;
+    border-left: 4px solid #238C79;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-top: 22px;
+}
+
+.info-title {
+    color: #176B68;
+    font-size: 14px;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.info-text {
+    color: #526C70;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Footer */
+
+.footer {
+    border-top: 1px solid #DCE5E7;
+    text-align: center;
+    color: #77878C;
+    font-size: 12px;
+    padding: 22px 0 5px 0;
+    margin-top: 40px;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 28px 22px;
+        min-height: 230px;
+    }
+
+    .hero-title {
+        font-size: 27px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    [data-testid="stForm"] {
+        padding: 18px;
+    }
+
+    .result-value {
+        font-size: 34px;
+    }
 }
 
 </style>
@@ -134,8 +298,13 @@ h2, h3 {
 
 @st.cache_resource
 def load_artifacts():
+
     model = load_model("Retail_sales_model.keras")
-    preprocessor = joblib.load("Retail_sales_model_preprocessor")
+
+    preprocessor = joblib.load(
+        "Retail_sales_model_preprocessor"
+    )
+
     return model, preprocessor
 
 
@@ -146,9 +315,6 @@ model, preprocessor = load_artifacts()
 # INPUT MAPPINGS
 # --------------------------------------------------
 
-# Store Type display labels
-# These are proposed labels, not official Rossmann definitions.
-
 store_type_mapping = {
     "Personal Care & Beauty Store": "a",
     "Family & Baby Care Store": "b",
@@ -156,15 +322,11 @@ store_type_mapping = {
     "Home & Lifestyle Store": "d"
 }
 
-# Assortment mapping
-
 assortment_mapping = {
     "Basic Product Range": "a",
     "Extra Product Range": "b",
     "Extended Product Range": "c"
 }
-
-# Holiday mapping
 
 holiday_mapping = {
     "No Holiday": "0",
@@ -173,50 +335,57 @@ holiday_mapping = {
     "Christmas Holiday": "c"
 }
 
-# Day mapping
-
-day_mapping = {
-    "Monday": 1,
-    "Tuesday": 2,
-    "Wednesday": 3,
-    "Thursday": 4,
-    "Friday": 5,
-    "Saturday": 6,
-    "Sunday": 7
-}
-
 
 # --------------------------------------------------
 # APPLICATION HEADER
 # --------------------------------------------------
 
 st.markdown("""
-<div class="header-box">
-    <h1>Retail Store Daily Sales Prediction</h1>
-    <p>
-        Artificial Neural Network based sales forecasting
-        for smarter retail planning and decision-making.
-    </p>
+<div class="hero-section">
+
+    <div class="hero-label">
+        RETAIL ANALYTICS AND FORECASTING
+    </div>
+
+    <div class="hero-title">
+        Retail Store Daily<br>
+        Sales Prediction
+    </div>
+
+    <div class="hero-description">
+        An Artificial Neural Network based forecasting
+        application designed to estimate daily retail sales
+        and support smarter business planning and
+        operational decision-making.
+    </div>
+
 </div>
 """, unsafe_allow_html=True)
 
 
 # --------------------------------------------------
-# INPUT SECTION
+# APPLICATION INTRODUCTION
 # --------------------------------------------------
 
-st.subheader(" Enter Store Details")
+st.markdown("""
+<div class="section-heading">
+    Sales Forecasting Dashboard
+</div>
 
-st.write(
-    "Provide the store information, customer details, "
-    "promotional activities and holiday information "
-    "to estimate expected daily sales."
-)
+<div class="section-description">
+    Enter the store details and business conditions
+    to generate an estimated daily sales prediction.
+</div>
+""", unsafe_allow_html=True)
 
+
+# --------------------------------------------------
+# INPUT FORM
+# --------------------------------------------------
 
 with st.form("sales_form"):
 
-    col1, col2 = st.columns(2)
+    col1, col2 = st.columns(2, gap="large")
 
     # --------------------------------------------------
     # STORE AND CUSTOMER INFORMATION
@@ -224,7 +393,11 @@ with st.form("sales_form"):
 
     with col1:
 
-        st.markdown("####  Store & Customer Information")
+        st.markdown("""
+        <div class="form-heading">
+            Store & Customer Information
+        </div>
+        """, unsafe_allow_html=True)
 
         store_type_label = st.selectbox(
             "Store Type",
@@ -277,7 +450,11 @@ with st.form("sales_form"):
 
     with col2:
 
-        st.markdown("####  Promotions & Holidays")
+        st.markdown("""
+        <div class="form-heading">
+            Promotions & Holiday Information
+        </div>
+        """, unsafe_allow_html=True)
 
         promo_status = st.selectbox(
             "Is a Promotion Active?",
@@ -324,7 +501,11 @@ with st.form("sales_form"):
     # PREDICTION DATE
     # --------------------------------------------------
 
-    st.markdown("####  Prediction Date")
+    st.markdown("""
+    <div class="form-heading">
+        Forecast Date
+    </div>
+    """, unsafe_allow_html=True)
 
     prediction_date = st.date_input(
         "Select the Date",
@@ -341,7 +522,8 @@ with st.form("sales_form"):
     st.write("")
 
     submitted = st.form_submit_button(
-        "Predict Daily Sales"
+        "Generate Sales Prediction",
+        use_container_width=True
     )
 
 
@@ -351,7 +533,8 @@ with st.form("sales_form"):
 
 if submitted:
 
-    # Convert user-friendly selections into original values
+    # Convert user-friendly selections
+    # into original model input values
 
     store_type = store_type_mapping[store_type_label]
 
@@ -369,9 +552,11 @@ if submitted:
 
     promo2 = 1 if promo2_status == "Yes" else 0
 
-    # Set Promo2 details to zero when not participating
+    # Set continuing promotion details to zero
+    # when the store is not participating
 
     if promo2 == 0:
+
         promo2_week = 0
         promo2_year = 0
 
@@ -390,6 +575,7 @@ if submitted:
     # --------------------------------------------------
 
     input_data = pd.DataFrame([{
+
         "DayOfWeek": day_of_week,
         "Customers": customers,
         "Open": open_store,
@@ -407,31 +593,130 @@ if submitted:
         "Year": year,
         "Month": month,
         "Day": day
+
     }])
 
     try:
 
-        # Preprocess input using the existing fitted preprocessor
+        # Preprocess using the existing fitted preprocessor
 
         processed_data = preprocessor.transform(input_data)
 
-        # Predict sales using the existing ANN
+        # Predict using the existing ANN
 
         prediction = model.predict(
             processed_data,
             verbose=0
         )[0][0]
 
-        # Display prediction
+        # --------------------------------------------------
+        # DISPLAY PREDICTION RESULT
+        # --------------------------------------------------
 
         st.markdown(f"""
-        <div class="result-box">
-            <div class="result-label">
+        <div class="result-container">
+
+            <div class="result-eyebrow">
+                ANN FORECASTING RESULT
+            </div>
+
+            <div class="result-heading">
                 Predicted Daily Sales
             </div>
+
             <div class="result-value">
                 {prediction:,.2f}
             </div>
+
+            <div class="result-description">
+                Estimated sales based on the selected
+                store characteristics and business conditions.
+            </div>
+
+        </div>
+        """, unsafe_allow_html=True)
+
+        # --------------------------------------------------
+        # PREDICTION DETAILS
+        # --------------------------------------------------
+
+        st.markdown("")
+
+        st.markdown("""
+        <div class="section-heading">
+            Forecast Details
+        </div>
+        """, unsafe_allow_html=True)
+
+        detail1, detail2, detail3 = st.columns(3)
+
+        with detail1:
+
+            st.markdown(f"""
+            <div class="detail-card">
+
+                <div class="detail-label">
+                    Forecast Date
+                </div>
+
+                <div class="detail-value">
+                    {prediction_date.strftime("%d %b %Y")}
+                </div>
+
+            </div>
+            """, unsafe_allow_html=True)
+
+        with detail2:
+
+            st.markdown(f"""
+            <div class="detail-card">
+
+                <div class="detail-label">
+                    Store Type
+                </div>
+
+                <div class="detail-value">
+                    {store_type_label}
+                </div>
+
+            </div>
+            """, unsafe_allow_html=True)
+
+        with detail3:
+
+            st.markdown(f"""
+            <div class="detail-card">
+
+                <div class="detail-label">
+                    Expected Customers
+                </div>
+
+                <div class="detail-value">
+                    {customers:,}
+                </div>
+
+            </div>
+            """, unsafe_allow_html=True)
+
+        # --------------------------------------------------
+        # MODEL INFORMATION
+        # --------------------------------------------------
+
+        st.markdown("""
+        <div class="info-panel">
+
+            <div class="info-title">
+                About This Forecast
+            </div>
+
+            <div class="info-text">
+                This estimate is generated using a trained
+                Artificial Neural Network model. The model
+                processes store characteristics, customer
+                information, promotional activities and
+                date-related features to predict daily sales.
+            </div>
+
         </div>
         """, unsafe_allow_html=True)
 
@@ -439,14 +724,3 @@ if submitted:
 
         st.error(f"Prediction failed: {e}")
 
-
-# --------------------------------------------------
-# FOOTER
-# --------------------------------------------------
-
-st.markdown("""
-<div class="footer">
-    Retail Store Daily Sales Prediction |
-    Powered by Artificial Neural Networks
-</div>
-""", unsafe_allow_html=True)
