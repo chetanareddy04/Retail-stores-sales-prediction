@@ -86,13 +86,14 @@ st.markdown("""
 
 .header-box {
     
-   background-image:
-     linear-gradient(
+  background-image:
+      linear-gradient(
         90deg,
-        rgba(12, 28, 35, 0.32),
-        rgba(12, 28, 35, 0.10)
+        rgba(5, 20, 25, 0.58) 0%,
+        rgba(5, 20, 25, 0.32) 55%,
+        rgba(5, 20, 25, 0.12) 100%
         ),
-     url("https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=1800&q=85");
+       url("https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=1800&q=85");
 
 
     background-size: cover;
