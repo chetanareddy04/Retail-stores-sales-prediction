@@ -11,7 +11,7 @@ from datetime import date
 
 st.set_page_config(
     page_title="Retail Store Sales Prediction",
-    page_icon="🛍️",
+    page_icon=None,
     layout="wide"
 )
 
@@ -53,27 +53,34 @@ st.markdown("""
     box-shadow: 0 8px 25px rgba(0,0,0,0.12);
 }
 
+/* Hero label */
 .hero-label {
-    color: #A7E8D7;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 3px;
+    color: #FFFFFF !important;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
     margin-bottom: 15px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
 }
 
+/* Main title */
 .hero-title {
-    color: white;
-    font-size: 40px;
+    color: #FFFFFF !important;
+    font-size: 44px;
     font-weight: 800;
     line-height: 1.2;
     margin-bottom: 15px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
 }
 
+/* Hero description */
 .hero-description {
-    color: #E5F3F1;
-    font-size: 16px;
-    line-height: 1.7;
+    color: #FFFFFF !important;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.8;
     max-width: 700px;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.4);
 }
 
 /* Headings */
