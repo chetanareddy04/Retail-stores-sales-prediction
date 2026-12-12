@@ -23,6 +23,8 @@ st.set_page_config(
 st.markdown("""
 <style>
 
+/* Main application background */
+
 .stApp {
     background: #F3F6F7;
 }
@@ -256,6 +258,7 @@ header[data-testid="stHeader"] {
 /* Responsive adjustments */
 
 @media (max-width: 768px) {
+
     .hero-section {
         padding: 28px 22px;
         min-height: 230px;
@@ -276,6 +279,7 @@ header[data-testid="stHeader"] {
     .result-value {
         font-size: 34px;
     }
+
 }
 
 </style>
@@ -519,7 +523,11 @@ if submitted:
 
     open_store = 1 if open_status == "Open" else 0
     promo = 1 if promo_status == "Yes" else 0
-    school_holiday = 1 if school_holiday_status == "Yes" else 0
+
+    school_holiday = (
+        1 if school_holiday_status == "Yes" else 0
+    )
+
     promo2 = 1 if promo2_status == "Yes" else 0
 
     # Set continuing promotion details to zero
@@ -542,6 +550,7 @@ if submitted:
     # CREATE MODEL INPUT
 
     input_data = pd.DataFrame([{
+
         "DayOfWeek": day_of_week,
         "Customers": customers,
         "Open": open_store,
@@ -559,6 +568,7 @@ if submitted:
         "Year": year,
         "Month": month,
         "Day": day
+
     }])
 
     try:
@@ -615,12 +625,15 @@ if submitted:
 
             st.markdown(f"""
             <div class="detail-card">
+
                 <div class="detail-label">
                     Forecast Date
                 </div>
+
                 <div class="detail-value">
                     {prediction_date.strftime("%d %b %Y")}
                 </div>
+
             </div>
             """, unsafe_allow_html=True)
 
@@ -628,12 +641,15 @@ if submitted:
 
             st.markdown(f"""
             <div class="detail-card">
+
                 <div class="detail-label">
                     Store Type
                 </div>
+
                 <div class="detail-value">
                     {store_type_label}
                 </div>
+
             </div>
             """, unsafe_allow_html=True)
 
@@ -641,15 +657,39 @@ if submitted:
 
             st.markdown(f"""
             <div class="detail-card">
+
                 <div class="detail-label">
                     Expected Customers
                 </div>
+
                 <div class="detail-value">
                     {customers:,}
                 </div>
+
             </div>
             """, unsafe_allow_html=True)
+
+        # MODEL INFORMATION
+
+        st.markdown("""
+        <div class="info-panel">
+
+            <div class="info-title">
+                About This Forecast
+            </div>
+
+            <div class="info-text">
+                This estimate is generated using a trained
+                Artificial Neural Network model. The model
+                processes store characteristics, customer
+                information, promotional activities and
+                date-related features to predict daily sales.
+            </div>
+
+        </div>
+        """, unsafe_allow_html=True)
 
     except Exception as e:
 
         st.error(f"Prediction failed: {e}")
+
